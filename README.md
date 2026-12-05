@@ -4,10 +4,20 @@ Minecraft Plugin that allows you to create a variety of survival kits and put th
 
 What makes PlayerKits 2 special is its easy way to create kits, just having the items on your inventory and executing a command. You can edit kits properties by using /kit edit command, or directly through the config.
 
-New feature, /kit layout.
 **Spigot / Folia / Paper 1.8.9+**
 
 ## Fork Additions
+- Folia and CanvasMC support. One jar runs on Spigot, Paper, Purpur, Folia and CanvasMC.
+- `/kit layout`: each player can rearrange where kit items land, per kit. Open it with shift-click in the kit menu or the command. The original kit is never changed. Configure it under `layout_editor` in config.yml.
+- Dupe fixes: claims are locked per player, cooldowns and one-time uses are saved before items are given, kit menu items can't be taken out, and spam-clicking or closing the menu can't duplicate a kit.
+- Safer payments: Vault payments are checked before a paid kit is given, and unreadable requirements deny the claim.
+- Cooldowns no longer reset on join, and claims wait until player data is loaded.
+- `/kit edit` copies items instead of moving them, so nothing is lost while editing.
+- MySQL writes run in order and are saved on shutdown. Tasks and the database pool shut down cleanly.
+- Faster menus: each viewer refreshes on their own, and kit and player lookups are cached.
+- bStats metrics are off by default (`metrics: false`).
+- Update notices come from this repo's GitHub releases.
+- Works on newer servers where the old potion API was removed, with null-safe item handling and clear errors when a config file is broken.
 - `&#RRGGBB` hex colors in messages, item names and lore. Legacy and hex codes also work with `use_minimessage: true`.
 - `/kit preview <kit>` with the `playerkits.command.preview` permission (granted by default).
 - `/kit create <kit> [original|configurable] [effects]` saves your active potion effects as claim actions.
