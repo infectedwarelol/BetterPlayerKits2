@@ -10,6 +10,8 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
@@ -147,6 +149,25 @@ public class PlayerListener implements Listener {
         HumanEntity human = event.getWhoClicked();
         if (human instanceof Player player) {
             plugin.getInventoryManager().syncInventoryLater(player);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onDeath(PlayerDeathEvent event) {
+        InventoryManager inventoryManager = plugin.getInventoryManager();
+        event.getDrops().removeIf(inventoryManager::isGuiItem);
+        Player player = event.getEntity();
+        if (InventoryUtils.getKitGuiHolder(InventoryUtils.getTopInventory(player)) != null) {
+            player.closeInventory();
+        }
+        inventoryManager.purgeGuiItems(player);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onDropItem(PlayerDropItemEvent event) {
+        if (plugin.getInventoryManager().isGuiItem(event.getItemDrop().getItemStack())) {
+            event.getItemDrop().remove();
+            plugin.getInventoryManager().syncInventoryLater(event.getPlayer());
         }
     }
 }

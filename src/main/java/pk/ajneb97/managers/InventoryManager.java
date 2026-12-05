@@ -427,6 +427,10 @@ public final class InventoryManager {
         }
     }
 
+    public boolean isGuiItem(ItemStack item) {
+        return item != null && item.getType() != Material.AIR && ItemUtils.getTagStringItem(plugin, item, TAG_GUI) != null;
+    }
+
     public void purgeGuiItems(Player player) {
         if (player == null || !player.isOnline()) {
             return;
@@ -439,7 +443,7 @@ public final class InventoryManager {
             if (item == null || item.getType() == Material.AIR) {
                 continue;
             }
-            if (ItemUtils.getTagStringItem(plugin, item, TAG_GUI) != null) {
+            if (isGuiItem(item)) {
                 inventory.setItem(i, null);
                 changed = true;
             }
