@@ -2,6 +2,7 @@ package pk.ajneb97.managers;
 
 import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -9,6 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.api.KitPreClaimEvent;
 import pk.ajneb97.configs.MainConfigManager;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitAction;
@@ -185,6 +187,13 @@ public class KitsManager {
         }
 
         boolean fromCommand = giveKitInstructions.isFromCommand();
+
+        KitPreClaimEvent preClaimEvent = new KitPreClaimEvent(player, kit, fromCommand);
+        Bukkit.getPluginManager().callEvent(preClaimEvent);
+        if (preClaimEvent.isCancelled()) {
+            String cancelMessage = preClaimEvent.getCancelMessage();
+            return PlayerKitsMessageResult.error(cancelMessage == null ? "" : cancelMessage);
+        }
 
         if (!fromCommand && !playerDataManager.isDataReady(player)) {
             return PlayerKitsMessageResult.error(messagesFile.getString("playerDataNotLoaded"));
