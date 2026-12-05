@@ -16,6 +16,8 @@ New feature, /kit layout.
 - `%kit_name%` works in preview and buy menu items and their click actions.
 - `KitPreClaimEvent` lets other plugins cancel a kit claim.
 
+(Credits for the PlayerKits2 issues behind these: [VoidCraftSrv](https://github.com/VoidCraftSrv), [alzxmpic](https://github.com/alzxmpic), [SoyFrozed](https://github.com/SoyFrozed), [Tobiczek](https://github.com/Tobiczek), [josegoust](https://github.com/josegoust), [LegendaryElm327](https://github.com/LegendaryElm327), [couleurm](https://github.com/couleurm), [rudde0](https://github.com/rudde0))
+
 ## Download Links
 - [GitHub Releases](https://github.com/infectedwarelol/BetterPlayerKits2/releases)
 - [SpigotMC](https://www.spigotmc.org/resources/playerkits-2-fully-configurable-kits-1-8-26-2.112616/)
