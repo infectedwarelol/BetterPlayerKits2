@@ -283,7 +283,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if(!sender.hasPermission("playerkits.command.preview") && !PlayerUtils.isPlayerKitsAdmin(sender)){
+        if(!canUsePreview(sender)){
             msgManager.sendMessage(sender,messagesConfig.getString("noPermissions"),true);
             return;
         }
@@ -440,7 +440,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
             }else{
                 commands.add("claim");
             }
-            if(kitPreviewEnabled){
+            if(kitPreviewEnabled && canUsePreview(sender)){
                 commands.add("preview");
             }
             if(mainConfigManager.isLayoutEditor()){
@@ -462,7 +462,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
                 if(!claimKitShortCommand){
                     commands.add("claim");
                 }
-                if(kitPreviewEnabled){
+                if(kitPreviewEnabled && canUsePreview(sender)){
                     commands.add("preview");
                 }
                 if(mainConfigManager.isLayoutEditor()){
@@ -484,7 +484,14 @@ public class MainCommand implements CommandExecutor, TabCompleter {
                     }
                 }
             }else if(args.length == 3 && PlayerUtils.isPlayerKitsAdmin(sender)){
-                if(args[0].equalsIgnoreCase("create")){
+                if(args[0].equalsIgnoreCase("preview") && kitPreviewEnabled){
+                    for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                        if(args[2].isEmpty() || onlinePlayer.getName().toLowerCase().startsWith(args[2].toLowerCase())){
+                            completions.add(onlinePlayer.getName());
+                        }
+                    }
+                    return completions;
+                }else if(args[0].equalsIgnoreCase("create")){
                     commands.add("original");commands.add("configurable");
                     for(String c : commands) {
                         if(args[2].isEmpty() || c.startsWith(args[2].toLowerCase())) {
@@ -507,6 +514,10 @@ public class MainCommand implements CommandExecutor, TabCompleter {
         }
 
         return null;
+    }
+
+    private boolean canUsePreview(CommandSender sender){
+        return sender.hasPermission("playerkits.command.preview") || PlayerUtils.isPlayerKitsAdmin(sender);
     }
 
     public List<String> getKitCompletions(CommandSender sender,String[] args,int argKitPos){
