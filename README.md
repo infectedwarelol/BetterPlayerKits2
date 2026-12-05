@@ -15,7 +15,7 @@ What makes PlayerKits 2 special is its easy way to create kits, just having the 
 - `/kit edit` copies items instead of moving them, so nothing is lost while editing.
 - MySQL writes run in order and are saved on shutdown. Tasks and the database pool shut down cleanly.
 - Faster menus: each viewer refreshes on their own, and kit and player lookups are cached.
-- Anonymous bStats metrics, on by default. Turn them off with `metrics: false` in config.yml or in the global bStats config.
+- Anonymous bStats metrics, on by default. Turn them off with `bstats_metrics: false` in config.yml or in the global bStats config.
 - Update notices come from this repo's GitHub releases.
 - Works on newer servers where the old potion API was removed, with null-safe item handling and clear errors when a config file is broken.
 - `&#RRGGBB` hex colors in messages, item names and lore. Legacy and hex codes also work with `use_minimessage: true`.

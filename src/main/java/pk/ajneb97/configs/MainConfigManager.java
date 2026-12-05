@@ -53,7 +53,7 @@ public final class MainConfigManager {
         newKitDefaultSaveModeOriginal = config.getBoolean("new_kit_default_save_mode_original");
         layoutEditor = config.getBoolean("layout_editor.enabled");
         layoutEditorShiftClick = config.getBoolean("layout_editor.shift_click");
-        metrics = config.getBoolean("metrics");
+        metrics = config.getBoolean("bstats_metrics", true);
         playerDataSaveTime = Math.max(30, config.getInt("player_data_save_time"));
     }
 
@@ -94,8 +94,9 @@ public final class MainConfigManager {
                 getConfig().set("layout_editor.title", "&8Edit Layout: &9%kit%");
                 configFile.saveConfig();
             }
-            if(!text.contains("metrics:")){
-                getConfig().set("metrics", true);
+            if(!text.contains("bstats_metrics:")){
+                getConfig().set("metrics", null);
+                getConfig().set("bstats_metrics", true);
                 configFile.saveConfig();
             }
         }catch(IOException error){

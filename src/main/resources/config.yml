@@ -73,7 +73,7 @@ update_notify: true
 # Defines if every message/text in the plugin should use the MiniMessage format.
 # Only works on Paper 1.19.4+.
 use_minimessage: false
-metrics: true
+bstats_metrics: true
 layout_editor:
   enabled: true
   shift_click: true
