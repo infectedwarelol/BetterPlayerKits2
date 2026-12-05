@@ -144,7 +144,15 @@ public final class InventoryManager {
                     continue;
                 }
 
-                ItemStack item = kitItemManager.createItemFromKitItem(itemInventory.getItem(), player, null);
+                KitItem menuItem = itemInventory.getItem();
+                String menuKitName = inventoryPlayer.getKitName();
+                if (menuItem != null && menuKitName != null) {
+                    menuItem = menuItem.copy();
+                    ArrayList<KitVariable> menuVariables = new ArrayList<>(1);
+                    menuVariables.add(new KitVariable("%kit_name%", menuKitName));
+                    kitItemManager.replaceVariables(menuItem, menuVariables, player);
+                }
+                ItemStack item = menuItem == null ? null : kitItemManager.createItemFromKitItem(menuItem, player, null);
                 if (item == null) {
                     continue;
                 }
@@ -524,8 +532,9 @@ public final class InventoryManager {
     public void clickOnActionItem(InventoryPlayer inventoryPlayer, String itemActions) {
         KitsManager kitsManager = plugin.getKitsManager();
         Player player = inventoryPlayer.getPlayer();
+        String kitName = inventoryPlayer.getKitName();
         for (String action : itemActions.split("\\|")) {
-            kitsManager.executeAction(player, action);
+            kitsManager.executeAction(player, kitName == null ? action : action.replace("%kit_name%", kitName));
         }
     }
 
