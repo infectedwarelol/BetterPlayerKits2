@@ -31,7 +31,7 @@ import pk.ajneb97.versions.NMSManager;
 
 public final class PlayerKits2 extends JavaPlugin {
 
-    private static final int BSTATS_ID = 19795;
+    private static final int BSTATS_ID = 35897;
 
     public String version;
     public static String prefix;
