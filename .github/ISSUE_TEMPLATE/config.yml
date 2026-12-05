@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Original PlayerKits2 wiki
+    url: https://ajneb97.gitbook.io/playerkits-2
+    about: Kit setup, commands and config options from the original plugin.

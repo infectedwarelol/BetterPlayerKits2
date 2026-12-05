@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in BetterPlayerKits2 doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check that you're on the [latest release](https://github.com/infectedwarelol/BetterPlayerKits2/releases) first.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a kit with /kit create test
+        2. Open /kit
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: BetterPlayerKits2 version
+      placeholder: "1.24.7"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Server software
+      options:
+        - Paper
+        - Purpur
+        - Folia
+        - CanvasMC
+        - Spigot
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: server-version
+    attributes:
+      label: Server version
+      description: Output of /version
+      placeholder: "Paper 1.21.8-60"
+    validations:
+      required: true
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Storage
+      options:
+        - YAML (default)
+        - MySQL
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors
+      description: Paste any errors from the console, or a link to mclo.gs.
+      render: shell
+  - type: textarea
+    id: configs
+    attributes:
+      label: Relevant config
+      description: The kit file or config.yml section involved, if any.
+      render: yaml
+  - type: input
+    id: other-plugins
+    attributes:
+      label: Other plugins
+      description: Plugins that might interact with kits or inventories.
