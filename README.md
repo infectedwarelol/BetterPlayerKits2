@@ -7,7 +7,17 @@ What makes PlayerKits 2 special is its easy way to create kits, just having the 
 New feature, /kit layout.
 **Spigot / Folia / Paper 1.8.9+**
 
+## Fork Additions
+- `&#RRGGBB` hex colors in messages, item names and lore. Legacy and hex codes also work with `use_minimessage: true`.
+- `/kit preview <kit>` with the `playerkits.command.preview` permission (granted by default).
+- `/kit create <kit> [original|configurable] [effects]` saves your active potion effects as claim actions.
+- `give_potion_effect: <effect>;<duration_ticks>;[amplifier]` kit action. Use `-1` for an infinite duration.
+- Error actions can set `error_type` to `no_permission`, `one_time`, `cooldown`, `requirements` or `no_space` to run only for that error.
+- `%kit_name%` works in preview and buy menu items and their click actions.
+- `KitPreClaimEvent` lets other plugins cancel a kit claim.
+
 ## Download Links
+- [GitHub Releases](https://github.com/infectedwarelol/BetterPlayerKits2/releases)
 - [SpigotMC](https://www.spigotmc.org/resources/playerkits-2-fully-configurable-kits-1-8-26-2.112616/)
 - [Modrinth](https://modrinth.com/plugin/playerkits-2)
 
