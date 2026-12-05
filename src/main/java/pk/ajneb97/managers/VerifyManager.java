@@ -108,7 +108,7 @@ public class VerifyManager {
             String actionName = actionText[0];
             if(actionName.equals("console_command:") || actionName.equals("player_command:")
                     || actionName.equals("playsound:") || actionName.equals("playsound_resource_pack:") || actionName.equals("actionbar:")
-                    || actionName.equals("title:") || actionName.equals("firework:")
+                    || actionName.equals("title:") || actionName.equals("firework:") || actionName.equals("give_potion_effect:")
                     || actionName.equals("close_inventory") || actionName.equals("message:")){
                 continue;
             }

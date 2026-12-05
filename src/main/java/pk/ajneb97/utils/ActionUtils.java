@@ -7,6 +7,8 @@ import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import pk.ajneb97.PlayerKits2;
 import pk.ajneb97.api.PlayerKitsAPI;
 import pk.ajneb97.libs.actionbar.ActionBarAPI;
@@ -16,8 +18,33 @@ import pk.ajneb97.managers.MessagesManager;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class ActionUtils {
+
+    public static void givePotionEffect(PlayerKits2 plugin, Player player, String actionLine) {
+        String[] parts = actionLine.trim().split(";");
+        if(parts.length < 2){
+            plugin.getLogger().warning("Invalid give_potion_effect action, expected <effect>;<duration_ticks>;[amplifier]: " + actionLine);
+            return;
+        }
+        NamespacedKey effectKey = NamespacedKey.fromString(parts[0].trim().toLowerCase(Locale.ROOT));
+        PotionEffectType effectType = effectKey == null ? null : Registry.EFFECT.get(effectKey);
+        if(effectType == null){
+            plugin.getLogger().warning("Unknown potion effect in give_potion_effect action: " + parts[0]);
+            return;
+        }
+        try {
+            int duration = Integer.parseInt(parts[1].trim());
+            int amplifier = parts.length >= 3 ? Integer.parseInt(parts[2].trim()) : 0;
+            if(duration < 0){
+                duration = PotionEffect.INFINITE_DURATION;
+            }
+            player.addPotionEffect(new PotionEffect(effectType, duration, Math.max(0, amplifier)));
+        } catch (NumberFormatException error) {
+            plugin.getLogger().warning("Invalid number in give_potion_effect action: " + actionLine);
+        }
+    }
 
     public static void message(Player player,String actionLine) {
         if(PlayerKitsAPI.getPlugin().getConfigsManager().getMainConfigManager().isUseMiniMessage()){

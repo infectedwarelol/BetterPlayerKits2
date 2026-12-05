@@ -528,6 +528,9 @@ public class KitsManager {
                 case "firework":
                     ActionUtils.firework(player, actionLine, plugin);
                     break;
+                case "give_potion_effect":
+                    ActionUtils.givePotionEffect(plugin, player, actionLine);
+                    break;
                 default:
                     plugin.getLogger().warning("Ignoring unknown kit action type: " + actionType);
                     break;
