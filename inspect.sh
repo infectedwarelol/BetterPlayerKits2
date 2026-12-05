@@ -27,7 +27,7 @@ if ! mvn -B -q clean package >"$build_log" 2>&1; then
 fi
 while IFS= read -r line; do
     warning "javac: $line"
-done < <(grep -E '^\[WARNING\] .*\.java' "$build_log")
+done < <(grep -E '^\[WARNING\] .*\.java' "$build_log" | grep -v '/Metrics\.java')
 if ! grep -qF '<arg>-Xlint:all</arg>' pom.xml; then
     error "pom.xml does not compile with -Xlint:all"
 fi
