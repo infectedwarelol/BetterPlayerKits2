@@ -15,11 +15,19 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class MySQLConnection {
 
     private final PlayerKits2 plugin;
-    private HikariConnection connection;
+    private volatile HikariConnection connection;
+    private final ExecutorService writeExecutor = Executors.newSingleThreadExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "BetterPlayerKits2-MySQL-Writer");
+        thread.setDaemon(true);
+        return thread;
+    });
 
     public MySQLConnection(PlayerKits2 plugin) {
         this.plugin = plugin;
@@ -56,7 +64,28 @@ public class MySQLConnection {
         }
     }
 
+    private void enqueueWrite(Runnable task) {
+        if (writeExecutor.isShutdown()) {
+            return;
+        }
+        writeExecutor.execute(() -> {
+            try {
+                task.run();
+            } catch (Exception error) {
+                plugin.getLogger().severe("Database write failed: " + error);
+            }
+        });
+    }
+
     public void shutdown() {
+        writeExecutor.shutdown();
+        try {
+            if (!writeExecutor.awaitTermination(10, TimeUnit.SECONDS)) {
+                plugin.getLogger().warning("Timed out while flushing pending database writes.");
+            }
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+        }
         if (connection != null) {
             connection.disable();
             connection = null;
@@ -171,7 +200,7 @@ public class MySQLConnection {
     }
 
     public void createPlayer(PlayerData player, SimpleCallback callback) {
-        plugin.getPlatformScheduler().runAsync(() -> {
+        enqueueWrite(() -> {
             boolean created = false;
             try (Connection connection = getConnection()) {
                 if (connection != null) {
@@ -195,7 +224,7 @@ public class MySQLConnection {
     }
 
     public void updatePlayerName(PlayerData player) {
-        plugin.getPlatformScheduler().runAsync(() -> {
+        enqueueWrite(() -> {
             try (Connection connection = getConnection()) {
                 if (connection == null) {
                     return;
@@ -222,7 +251,7 @@ public class MySQLConnection {
         boolean oneTime = kit.isOneTime();
         boolean bought = kit.isBought();
 
-        plugin.getPlatformScheduler().runAsync(() -> {
+        enqueueWrite(() -> {
             try (Connection connection = getConnection()) {
                 if (connection == null) {
                     return;
@@ -256,7 +285,7 @@ public class MySQLConnection {
 
     public void updateLayout(PlayerData player, String kitName, String serialized) {
         String uuid = player.getUuid().toString();
-        plugin.getPlatformScheduler().runAsync(() -> {
+        enqueueWrite(() -> {
             try (Connection connection = getConnection()) {
                 if (connection == null) {
                     return;
@@ -285,7 +314,7 @@ public class MySQLConnection {
     }
 
     public void resetKit(String uuid, String kitName, boolean all) {
-        plugin.getPlatformScheduler().runAsync(() -> {
+        enqueueWrite(() -> {
             try (Connection connection = getConnection()) {
                 if (connection == null) {
                     return;

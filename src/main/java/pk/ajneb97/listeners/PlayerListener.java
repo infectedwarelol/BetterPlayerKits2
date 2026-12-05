@@ -14,6 +14,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import pk.ajneb97.managers.UpdateCheckerManager;
 import pk.ajneb97.PlayerKits2;
 import pk.ajneb97.managers.InventoryManager;
 import pk.ajneb97.managers.MessagesManager;
@@ -38,11 +39,11 @@ public class PlayerListener implements Listener {
             return;
         }
         String latestVersion = plugin.getUpdateCheckerManager().getLatestVersion();
-        if (latestVersion != null && !plugin.version.equals(latestVersion)) {
+        if (latestVersion != null) {
             player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix
                     + "&cThere is a new version available. &e(&7" + latestVersion + "&e)"));
             player.sendMessage(MessagesManager.getLegacyColoredMessage(
-                    "&cYou can download it at: &ahttps://modrinth.com/plugin/playerkits-2"));
+                    "&cYou can download it at: &a" + UpdateCheckerManager.RELEASES_URL));
         }
     }
 

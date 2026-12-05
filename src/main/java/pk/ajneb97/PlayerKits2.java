@@ -48,6 +48,7 @@ public final class PlayerKits2 extends JavaPlugin {
     private InventoryEditManager inventoryEditManager;
     private LayoutEditorManager layoutEditorManager;
     private NMSManager nmsManager;
+    private static final long UPDATE_CHECK_PERIOD_TICKS = 20L * 60L * 60L * 6L;
     private UpdateCheckerManager updateCheckerManager;
     private VerifyManager verifyManager;
     private MigrationManager migrationManager;
@@ -113,10 +114,13 @@ public final class PlayerKits2 extends JavaPlugin {
         Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage(prefix + "&eOriginal plugin by &fAjneb97&e, fork maintained by &fJules&e."));
 
         updateCheckerManager = new UpdateCheckerManager(version);
-        platformScheduler.runAsync(() -> {
+        platformScheduler.runAsyncTimer(() -> {
+            String previousLatestVersion = updateCheckerManager.getLatestVersion();
             UpdateCheckerResult result = updateCheckerManager.check();
-            platformScheduler.runGlobal(() -> updateMessage(result));
-        });
+            if (result.getLatestVersion() != null && !result.getLatestVersion().equals(previousLatestVersion)) {
+                platformScheduler.runGlobal(() -> updateMessage(result));
+            }
+        }, 1L, UPDATE_CHECK_PERIOD_TICKS);
     }
 
     @Override
@@ -136,11 +140,11 @@ public final class PlayerKits2 extends JavaPlugin {
         if (configsManager != null) {
             configsManager.getPlayersConfigManager().saveConfigs();
         }
-        if (platformScheduler != null) {
-            platformScheduler.shutdown();
-        }
         if (mySQLConnection != null) {
             mySQLConnection.shutdown();
+        }
+        if (platformScheduler != null) {
+            platformScheduler.shutdown();
         }
         Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage(prefix + "&eHas been disabled! &fVersion: " + version));
     }
@@ -300,8 +304,8 @@ public final class PlayerKits2 extends JavaPlugin {
         if (!result.isError()) {
             String latestVersion = result.getLatestVersion();
             if (latestVersion != null) {
-                Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage("&cThere is a new version of PlayerKits2 available. &e(&7" + latestVersion + "&e)"));
-                Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage("&cYou can download it at: &fhttps://modrinth.com/plugin/playerkits-2"));
+                Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage("&cThere is a new version of BetterPlayerKits2 available. &e(&7" + latestVersion + "&e)"));
+                Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage("&cYou can download it at: &f" + UpdateCheckerManager.RELEASES_URL));
             }
         }
     }
