@@ -477,7 +477,7 @@ public final class InventoryManager {
         lastClaimMillis.remove(uuid);
     }
 
-    private boolean isViewingOwnGui(InventoryPlayer inventoryPlayer) {
+    public boolean isViewingOwnGui(InventoryPlayer inventoryPlayer) {
         Player player = inventoryPlayer.getPlayer();
         if (player == null || !player.isOnline()) {
             return false;

@@ -152,6 +152,9 @@ public class InventoryRequirementsManager {
             return;
         }
 
+        if(!inventoryManager.isViewingOwnGui(inventoryPlayer)){
+            return;
+        }
         requirementsInventoryCancel(inventoryPlayer);
     }
 
