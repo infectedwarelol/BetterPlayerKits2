@@ -4,7 +4,7 @@ Minecraft Plugin that allows you to create a variety of survival kits and put th
 
 What makes PlayerKits 2 special is its easy way to create kits, just having the items on your inventory and executing a command. You can edit kits properties by using /kit edit command, or directly through the config.
 
-**Spigot / Folia / Paper 1.8.9+**
+**Spigot / Paper / Purpur / Folia / CanvasMC 1.20.5+ (Java 21)**
 
 ## Fork Additions
 - Folia and CanvasMC support. One jar runs on Spigot, Paper, Purpur, Folia and CanvasMC.
