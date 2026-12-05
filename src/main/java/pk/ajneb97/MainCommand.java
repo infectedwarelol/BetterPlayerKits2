@@ -318,6 +318,11 @@ public class MainCommand implements CommandExecutor, TabCompleter {
             msgManager.sendMessage(sender,MessagesManager.getMessage(messagesConfig,"commandPreviewOtherCorrect")
                     .replace("%kit%",args[1]).replace("%player%",args[2]),true);
         }else{
+            if(!(sender instanceof Player senderPlayer)){
+                msgManager.sendMessage(sender,messagesConfig.getString("onlyPlayerCommand"),true);
+                return;
+            }
+
             if(kit.isPermissionRequired()){
                 if(mainConfigManager.isKitPreviewRequiresKitPermission() && !kit.playerHasPermission(sender)){
                     msgManager.sendMessage(sender,messagesConfig.getString("cantPreviewError"),true);
@@ -325,16 +330,11 @@ public class MainCommand implements CommandExecutor, TabCompleter {
                 }
             }
 
-            if(!(sender instanceof Player)){
-                msgManager.sendMessage(sender,messagesConfig.getString("onlyPlayerCommand"),true);
-                return;
-            }
-
-            player = (Player)sender;
+            player = senderPlayer;
         }
 
         InventoryPlayer inventoryPlayer = new InventoryPlayer(player,"preview_inventory");
-        inventoryPlayer.setKitName(args[1]);
+        inventoryPlayer.setKitName(kit.getName());
         inventoryPlayer.setPreviousInventoryName("main_inventory");
         plugin.getInventoryManager().openInventory(inventoryPlayer);
     }
