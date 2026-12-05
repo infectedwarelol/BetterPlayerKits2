@@ -283,6 +283,11 @@ public class MainCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        if(!sender.hasPermission("playerkits.command.preview") && !PlayerUtils.isPlayerKitsAdmin(sender)){
+            msgManager.sendMessage(sender,messagesConfig.getString("noPermissions"),true);
+            return;
+        }
+
         if(args.length < 2){
             msgManager.sendMessage(sender,messagesConfig.getString("commandPreviewError"),true);
             return;

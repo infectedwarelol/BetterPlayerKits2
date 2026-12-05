@@ -11,3 +11,8 @@ commands:
   kit:
     description: Main command of BetterPlayerKits2
     aliases: [kits,playerkits,bkits,betterplayerkits]
+
+permissions:
+  playerkits.command.preview:
+    description: Allows previewing kits with /kit preview <kit>.
+    default: true
