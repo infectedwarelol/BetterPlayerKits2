@@ -117,6 +117,9 @@ public class KitsConfigManager extends DataFolderConfigManager{
             String path = "actions."+actionType+"."+currentPos;
             config.set(path+".action",kitAction.getAction());
             config.set(path+".execute_before_items",kitAction.isExecuteBeforeItems());
+            if(kitAction.getErrorType() != null){
+                config.set(path+".error_type",kitAction.getErrorType());
+            }
             config.set(path+".count_as_item",kitAction.isCountAsItem());
             if(kitAction.getDisplayItem() != null){
                 kitItemManager.saveKitItemOnConfig(kitAction.getDisplayItem(),config,path+".display_item");
@@ -212,7 +215,9 @@ public class KitsConfigManager extends DataFolderConfigManager{
                 boolean countAsItem = config.getBoolean(path+".count_as_item");
                 KitItem item = config.contains(path+".display_item") ? kitItemManager.getKitItemFromConfig(config,path+".display_item") : null;
 
-                actions.add(new KitAction(action,item,executeBeforeItem,countAsItem));
+                KitAction kitAction = new KitAction(action,item,executeBeforeItem,countAsItem);
+                kitAction.setErrorType(config.getString(path+".error_type"));
+                actions.add(kitAction);
             }
         }
         return actions;

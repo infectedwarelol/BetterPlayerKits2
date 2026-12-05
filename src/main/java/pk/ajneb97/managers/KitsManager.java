@@ -192,13 +192,13 @@ public class KitsManager {
 
         if (!fromCommand) {
             if (!giveKitInstructions.isIgnorePermission() && !kit.playerHasPermission(player)) {
-                sendKitActions(kit.getErrorActions(), player, false);
+                sendErrorActions(kit, player, "no_permission");
                 return PlayerKitsMessageResult.error(messagesFile.getString("kitNoPermissions"));
             }
 
             if (kit.isOneTime() && !PlayerUtils.isPlayerKitsAdmin(player) && PlayerUtils.lacksOneTimeBypassPermission(player)
                     && playerDataManager.isKitOneTime(player, kit.getName())) {
-                sendKitActions(kit.getErrorActions(), player, false);
+                sendErrorActions(kit, player, "one_time");
                 return PlayerKitsMessageResult.error(messagesFile.getString("oneTimeError"));
             }
 
@@ -207,7 +207,7 @@ public class KitsManager {
                 long millisDif = playerCooldown - System.currentTimeMillis();
                 String timeStringMillisDif = OtherUtils.getTime(millisDif / 1000, msgManager);
                 if (!timeStringMillisDif.isEmpty()) {
-                    sendKitActions(kit.getErrorActions(), player, false);
+                    sendErrorActions(kit, player, "cooldown");
                     return PlayerKitsMessageResult.error(MessagesManager.getMessage(messagesFile,"cooldownError")
                             .replace("%time%", timeStringMillisDif));
                 }
@@ -224,14 +224,14 @@ public class KitsManager {
                     }
 
                     if (!passPrice(kitRequirements.getPrice(), player)) {
-                        sendKitActions(kit.getErrorActions(), player, false);
+                        sendErrorActions(kit, player, "requirements");
                         return PlayerKitsMessageResult.error(messagesFile.getString("requirementsError"));
                     }
 
                     if (plugin.getDependencyManager().isPlaceholderAPI()) {
                         for (String condition : kitRequirements.getExtraRequirements()) {
                             if (!PlayerUtils.passCondition(player, condition)) {
-                                sendKitActions(kit.getErrorActions(), player, false);
+                                sendErrorActions(kit, player, "requirements");
                                 return PlayerKitsMessageResult.error(messagesFile.getString("requirementsError"));
                             }
                         }
@@ -327,7 +327,7 @@ public class KitsManager {
         boolean dropItemsIfFullInventory = configFile.getBoolean("drop_items_if_full_inventory");
 
         if (notEnoughSpace && !dropItemsIfFullInventory && !clearInventory) {
-            sendKitActions(kit.getErrorActions(), player, false);
+            sendErrorActions(kit, player, "no_space");
             return PlayerKitsMessageResult.error(messagesFile.getString("noSpaceError"));
         }
 
@@ -342,7 +342,7 @@ public class KitsManager {
                 if (price > 0 && economy != null) {
                     EconomyResponse response = economy.withdrawPlayer(player, price);
                     if (response == null || !response.transactionSuccess()) {
-                        sendKitActions(kit.getErrorActions(), player, false);
+                        sendErrorActions(kit, player, "requirements");
                         return PlayerKitsMessageResult.error(messagesFile.getString("requirementsError"));
                     }
                 }
@@ -525,6 +525,18 @@ public class KitsManager {
             }
         } catch (Exception error) {
             plugin.getLogger().severe("Error while executing kit action '" + actionText + "': " + error);
+        }
+    }
+
+    private void sendErrorActions(Kit kit, Player player, String errorType) {
+        ArrayList<KitAction> actions = kit.getErrorActions();
+        if (actions == null) {
+            return;
+        }
+        for (KitAction action : actions) {
+            if (!action.isExecuteBeforeItems() && action.matchesErrorType(errorType)) {
+                executeAction(player, action.getAction());
+            }
         }
     }
 

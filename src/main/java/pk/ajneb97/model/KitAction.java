@@ -2,11 +2,14 @@ package pk.ajneb97.model;
 
 import pk.ajneb97.model.item.KitItem;
 
+import java.util.Locale;
+
 public class KitAction {
     private String action;
     private KitItem displayItem;
     private boolean executeBeforeItems;
     private boolean countAsItem;
+    private String errorType;
 
     public KitAction(String action, KitItem displayItem, boolean executeBeforeItems, boolean countAsItem) {
         this.action = action;
@@ -47,8 +50,22 @@ public class KitAction {
         this.countAsItem = countAsItem;
     }
 
+    public String getErrorType() {
+        return errorType;
+    }
+
+    public void setErrorType(String errorType) {
+        this.errorType = errorType == null || errorType.isBlank() ? null : errorType.toLowerCase(Locale.ROOT);
+    }
+
+    public boolean matchesErrorType(String type) {
+        return errorType == null || errorType.equals(type);
+    }
+
     public KitAction copy(){
         KitItem item = displayItem != null ? displayItem.copy() : null;
-        return new KitAction(action,item,executeBeforeItems,countAsItem);
+        KitAction copy = new KitAction(action,item,executeBeforeItems,countAsItem);
+        copy.setErrorType(errorType);
+        return copy;
     }
 }
