@@ -12,6 +12,9 @@ import java.util.regex.Pattern;
 
 public class MessagesManager {
 
+	private static final Pattern AMPERSAND_HEX_PATTERN = Pattern.compile("&#([a-fA-F0-9]{6})");
+	private static final Pattern BARE_HEX_PATTERN = Pattern.compile("(?<![&a-fA-F0-9])#([a-fA-F0-9]{6})(?![a-fA-F0-9])");
+
 	private String timeSeconds;
 	private String timeMinutes;
 	private String timeHours;
@@ -102,19 +105,26 @@ public class MessagesManager {
 
 	@SuppressWarnings("deprecation")
 	public static String getLegacyColoredMessage(String message) {
-		if(OtherUtils.isNew()) {
-			Pattern pattern = Pattern.compile("#[a-fA-F0-9]{6}");
-			Matcher match = pattern.matcher(message);
-
-			while(match.find()) {
-				String color = message.substring(match.start(),match.end());
-				message = message.replace(color, ChatColor.of(color)+"");
-
-				match = pattern.matcher(message);
-			}
+		if(message == null){
+			return "";
 		}
+		if(OtherUtils.isNew()) {
+			message = replaceHexColors(AMPERSAND_HEX_PATTERN, message);
+			message = replaceHexColors(BARE_HEX_PATTERN, message);
+		}
+		return ChatColor.translateAlternateColorCodes('&', message);
+	}
 
-		message = ChatColor.translateAlternateColorCodes('&', message);
-		return message;
+	private static String replaceHexColors(Pattern pattern, String message) {
+		Matcher matcher = pattern.matcher(message);
+		if(!matcher.find()){
+			return message;
+		}
+		StringBuilder builder = new StringBuilder(message.length() + 32);
+		do {
+			matcher.appendReplacement(builder, Matcher.quoteReplacement(ChatColor.of("#" + matcher.group(1)).toString()));
+		} while(matcher.find());
+		matcher.appendTail(builder);
+		return builder.toString();
 	}
 }
