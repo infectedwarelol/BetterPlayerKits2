@@ -31,7 +31,7 @@ What makes PlayerKits 2 special is its easy way to create kits, just having the 
 ## Download Links
 - [GitHub Releases](https://github.com/infectedwarelol/BetterPlayerKits2/releases)
 - [SpigotMC](https://www.spigotmc.org/resources/playerkits-2-fully-configurable-kits-1-8-26-2.112616/)
-- [Modrinth](https://modrinth.com/plugin/playerkits-2)
+- [Modrinth](https://modrinth.com/plugin/playerkits-2) (Soon)
 
 
 ## Other Links
