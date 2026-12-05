@@ -9,6 +9,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.potion.PotionEffect;
 import pk.ajneb97.PlayerKits2;
 import pk.ajneb97.api.KitPreClaimEvent;
 import pk.ajneb97.configs.MainConfigManager;
@@ -71,7 +72,7 @@ public class KitsManager {
         return name != null && VALID_KIT_NAME.matcher(name).matches();
     }
 
-    public void createKit(String kitName, Player player, boolean saveOriginalItems) {
+    public void createKit(String kitName, Player player, boolean saveOriginalItems, boolean includeEffects) {
         FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
         MainConfigManager mainConfigManager = plugin.getConfigsManager().getMainConfigManager();
         MessagesManager msgManager = plugin.getMessagesManager();
@@ -119,6 +120,16 @@ public class KitsManager {
         kit.setDefaults(mainConfigManager.getNewKitDefault());
         kit.setAutoArmor(hasArmor);
         kit.setSaveOriginalItems(saveOriginalItems);
+
+        if (includeEffects) {
+            ArrayList<KitAction> claimActions = kit.getClaimActions() == null ? new ArrayList<>() : kit.getClaimActions();
+            for (PotionEffect effect : player.getActivePotionEffects()) {
+                int duration = effect.isInfinite() ? -1 : effect.getDuration();
+                claimActions.add(new KitAction("give_potion_effect: " + effect.getType().getKey().asString()
+                        + ";" + duration + ";" + effect.getAmplifier(), null, false, false));
+            }
+            kit.setClaimActions(claimActions);
+        }
 
         kits.put(kitName, kit);
         plugin.getConfigsManager().getKitsConfigManager().saveConfig(kit);

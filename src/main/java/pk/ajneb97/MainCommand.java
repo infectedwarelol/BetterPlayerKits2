@@ -114,7 +114,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(MessagesManager.getLegacyColoredMessage(" "));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit &8Opens the GUI."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit claim <kit> &8Claims a kit outside the GUI."));
-        sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit create <kit> (optional)original &8Creates a new kit using the items in your inventory."));
+        sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit create <kit> (optional)original/configurable (optional)effects &8Creates a new kit using the items in your inventory."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit edit <kit> &8Edits a kit."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit give <kit> <player> &8Gives a kit to a player."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit delete <kit> &8Deletes a kit."));
@@ -370,18 +370,22 @@ public class MainCommand implements CommandExecutor, TabCompleter {
         }
 
         boolean saveOriginalItems = plugin.getConfigsManager().getMainConfigManager().isNewKitDefaultSaveModeOriginal();
-        if(args.length >= 3){
-            if(args[2].equalsIgnoreCase("original")){
+        boolean includeEffects = false;
+        for(int argumentIndex = 2; argumentIndex < args.length; argumentIndex++){
+            String option = args[argumentIndex];
+            if(option.equalsIgnoreCase("original")){
                 saveOriginalItems = true;
-            }else if(args[2].equalsIgnoreCase("configurable")){
+            }else if(option.equalsIgnoreCase("configurable")){
                 saveOriginalItems = false;
+            }else if(option.equalsIgnoreCase("effects")){
+                includeEffects = true;
             }else{
                 msgManager.sendMessage(player,messagesConfig.getString("commandCreateError"),true);
                 return;
             }
         }
 
-        plugin.getKitsManager().createKit(args[1],player,saveOriginalItems);
+        plugin.getKitsManager().createKit(args[1],player,saveOriginalItems,includeEffects);
     }
 
     public void delete(CommandSender sender,String[] args,FileConfiguration messagesConfig,MessagesManager msgManager){
@@ -483,6 +487,11 @@ public class MainCommand implements CommandExecutor, TabCompleter {
 
                     }
                 }
+            }else if(args.length == 4 && PlayerUtils.isPlayerKitsAdmin(sender) && args[0].equalsIgnoreCase("create")){
+                if(args[3].isEmpty() || "effects".startsWith(args[3].toLowerCase())){
+                    completions.add("effects");
+                }
+                return completions;
             }else if(args.length == 3 && PlayerUtils.isPlayerKitsAdmin(sender)){
                 if(args[0].equalsIgnoreCase("preview") && kitPreviewEnabled){
                     for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
@@ -492,7 +501,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
                     }
                     return completions;
                 }else if(args[0].equalsIgnoreCase("create")){
-                    commands.add("original");commands.add("configurable");
+                    commands.add("original");commands.add("configurable");commands.add("effects");
                     for(String c : commands) {
                         if(args[2].isEmpty() || c.startsWith(args[2].toLowerCase())) {
                             completions.add(c);
