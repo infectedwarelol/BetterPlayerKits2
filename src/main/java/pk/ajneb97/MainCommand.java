@@ -284,7 +284,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
         }
 
         if(!canUsePreview(sender)){
-            msgManager.sendMessage(sender,messagesConfig.getString("noPermissions"),true);
+            msgManager.sendMessage(sender,messagesConfig.getString("commandPreviewNoPermission"),true);
             return;
         }
 

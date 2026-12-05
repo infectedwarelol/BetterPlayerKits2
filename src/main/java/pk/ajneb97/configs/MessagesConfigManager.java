@@ -77,6 +77,10 @@ public final class MessagesConfigManager {
                 getConfig().set("kitPreviewDisabled", "&cKit preview is disabled.");
                 saveConfig();
             }
+            if(!text.contains("commandPreviewNoPermission:")){
+                getConfig().set("commandPreviewNoPermission", "&cYou don't have permission to preview kits.");
+                saveConfig();
+            }
             if(!text.contains("pluginCriticalErrors:")){
                 getConfig().set("pluginCriticalErrors", "&cThe plugin has detected some errors. Check them using &7/kit verify");
                 saveConfig();
