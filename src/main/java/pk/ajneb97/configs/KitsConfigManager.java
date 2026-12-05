@@ -1,5 +1,7 @@
 package pk.ajneb97.configs;
 
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import pk.ajneb97.utils.OtherUtils;
 
 import org.bukkit.configuration.file.FileConfiguration;
@@ -146,13 +148,18 @@ public class KitsConfigManager extends DataFolderConfigManager{
         if(config.contains(mainPath+"items")){
             for(String key : OtherUtils.getSectionKeys(config,mainPath+"items")){
                 KitItem item = kitItemManager.getKitItemFromConfig(config,mainPath+"items."+key);
-                items.add(item);
+                if(item != null){
+                    items.add(item);
+                }
             }
         }
         ArrayList<KitAction> claimActions = getActions(config,"claim",mainPath,kitItemManager);
         ArrayList<KitAction> errorActions = getActions(config,"error",mainPath,kitItemManager);
 
         KitItem displayItemDefault = kitItemManager.getKitItemFromConfig(config,mainPath+"display.default");
+        if(displayItemDefault == null){
+            displayItemDefault = new KitItem(new ItemStack(Material.BARRIER));
+        }
         KitItem displayItemNoPermission = config.contains(mainPath+"display.no_permission") ?
                 kitItemManager.getKitItemFromConfig(config,mainPath+"display.no_permission") : null;
         KitItem displayItemCooldown = config.contains(mainPath+"display.cooldown") ?

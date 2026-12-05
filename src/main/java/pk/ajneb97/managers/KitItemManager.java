@@ -508,7 +508,12 @@ public class KitItemManager {
         int previewSlot = config.contains(path+".preview_slot") ? config.getInt(path+".preview_slot") : -1;
         KitItem kitItem;
         if(config.contains(path+".original")){
-            kitItem = new KitItem(config.getItemStack(path+".original"));
+            ItemStack originalItem = config.getItemStack(path+".original");
+            if(originalItem == null){
+                plugin.getLogger().warning("Could not load the saved item at '"+path+"'. It was probably created on another server version, recreate it.");
+                return null;
+            }
+            kitItem = new KitItem(originalItem);
         }else{
             String id = config.getString(path+".id");
             String name = config.contains(path+".name") ? config.getString(path+".name") : null;
