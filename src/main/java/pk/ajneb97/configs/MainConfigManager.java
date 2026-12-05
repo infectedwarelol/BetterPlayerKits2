@@ -95,7 +95,7 @@ public final class MainConfigManager {
                 configFile.saveConfig();
             }
             if(!text.contains("metrics:")){
-                getConfig().set("metrics", false);
+                getConfig().set("metrics", true);
                 configFile.saveConfig();
             }
         }catch(IOException error){
