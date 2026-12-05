@@ -203,7 +203,7 @@ public class KitItemManager {
     public ItemStack createItemFromKitItem(KitItem kitItem, Player player, Kit kit){
         if(kitItem.getOriginalItem() != null){
             ItemStack item = kitItem.getOriginalItem().clone();
-            if(kit.isAllowPlaceholdersOnOriginalItems()){
+            if(kit != null && kit.isAllowPlaceholdersOnOriginalItems()){
 
                 ItemMeta meta = item.getItemMeta();
                 if(meta.hasDisplayName()){
