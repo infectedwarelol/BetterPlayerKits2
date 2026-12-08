@@ -34,6 +34,7 @@ public class KitItemFireworkData {
     }
 
     public KitItemFireworkData clone(){
-        return new KitItemFireworkData(new ArrayList<>(fireworkRocketEffects),fireworkStarEffect,fireworkPower);
+        return new KitItemFireworkData(fireworkRocketEffects != null ? new ArrayList<>(fireworkRocketEffects) : null,
+                fireworkStarEffect,fireworkPower);
     }
 }

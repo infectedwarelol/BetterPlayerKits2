@@ -26,6 +26,6 @@ public class KitItemBannerData {
     }
 
     public KitItemBannerData clone(){
-        return new KitItemBannerData(new ArrayList<>(patterns),baseColor);
+        return new KitItemBannerData(patterns != null ? new ArrayList<>(patterns) : null,baseColor);
     }
 }

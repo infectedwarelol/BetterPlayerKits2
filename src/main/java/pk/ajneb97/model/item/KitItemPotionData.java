@@ -51,6 +51,7 @@ public class KitItemPotionData {
     }
 
     public KitItemPotionData clone(){
-        return new KitItemPotionData(upgraded,extended,potionType,potionColor,new ArrayList<>(potionEffects));
+        return new KitItemPotionData(upgraded,extended,potionType,potionColor,
+                potionEffects != null ? new ArrayList<>(potionEffects) : null);
     }
 }
