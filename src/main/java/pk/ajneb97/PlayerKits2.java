@@ -166,11 +166,14 @@ public class PlayerKits2 extends JavaPlugin {
             case "26.3":
                 serverVersion = ServerVersion.v26_3;
                 break;
+            case "26.4":
+                serverVersion = ServerVersion.v26_4;
+                break;
             default:
                 try{
                     serverVersion = ServerVersion.valueOf(packageName.replace("org.bukkit.craftbukkit.", ""));
                 }catch(Exception e){
-                    serverVersion = ServerVersion.v26_3;
+                    serverVersion = ServerVersion.v26_4;
                 }
         }
     }
