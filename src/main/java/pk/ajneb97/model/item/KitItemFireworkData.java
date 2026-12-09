@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public record KitItemFireworkData(List<String> fireworkRocketEffects, String fireworkStarEffect, int fireworkPower) {
+    public KitItemFireworkData {
+        fireworkRocketEffects = fireworkRocketEffects == null ? new ArrayList<>() : new ArrayList<>(fireworkRocketEffects);
+    }
+
     public KitItemFireworkData copy(){
-        return new KitItemFireworkData(new ArrayList<>(fireworkRocketEffects),fireworkStarEffect,fireworkPower);
+        return new KitItemFireworkData(fireworkRocketEffects,fireworkStarEffect,fireworkPower);
     }
 }

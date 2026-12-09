@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public record KitItemBannerData(List<String> patterns, String baseColor) {
+    public KitItemBannerData {
+        patterns = patterns == null ? new ArrayList<>() : new ArrayList<>(patterns);
+    }
+
     public KitItemBannerData copy(){
-        return new KitItemBannerData(new ArrayList<>(patterns),baseColor);
+        return new KitItemBannerData(patterns,baseColor);
     }
 }
