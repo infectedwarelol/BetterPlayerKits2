@@ -38,3 +38,4 @@ What makes PlayerKits 2 special is its easy way to create kits, just having the 
 - [Wiki](https://ajneb97.gitbook.io/playerkits-2)
 - [bStats](https://bstats.org/plugin/bukkit/BetterPlayerKits2/35897)
 - [Support me on Ko-fi](https://ko-fi.com/ajneb97)
+test
