@@ -40,5 +40,7 @@ dependency-reduced-pom.xml
 .recommenders
 .idea/
 target/
+.vscode/
+.DS_Store
 
 !dist/*.jar
