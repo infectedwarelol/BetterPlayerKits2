@@ -16,3 +16,12 @@ permissions:
   playerkits.command.preview:
     description: Allows previewing kits with /kit preview <kit>.
     default: true
+  playerkits.admin:
+    description: Allows using every admin command of the plugin.
+    default: op
+  playerkits.bypass.cooldown:
+    description: Lets the player claim kits without starting their cooldown.
+    default: false
+  playerkits.bypass.onetime:
+    description: Lets the player claim one-time kits again.
+    default: false

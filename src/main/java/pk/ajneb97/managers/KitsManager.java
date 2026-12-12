@@ -216,13 +216,13 @@ public class KitsManager {
                 return PlayerKitsMessageResult.error(messagesFile.getString("kitNoPermissions"));
             }
 
-            if (kit.isOneTime() && !PlayerUtils.isPlayerKitsAdmin(player) && PlayerUtils.lacksOneTimeBypassPermission(player)
+            if (kit.isOneTime() && PlayerUtils.lacksOneTimeBypassPermission(player)
                     && playerDataManager.isKitOneTime(player, kit.getName())) {
                 sendErrorActions(kit, player, "one_time");
                 return PlayerKitsMessageResult.error(messagesFile.getString("oneTimeError"));
             }
 
-            if (kit.getCooldown() != 0 && !PlayerUtils.isPlayerKitsAdmin(player) && PlayerUtils.lacksCooldownBypassPermission(player)) {
+            if (kit.getCooldown() != 0 && PlayerUtils.lacksCooldownBypassPermission(player)) {
                 long playerCooldown = playerDataManager.getKitCooldown(player, kit.getName());
                 long millisDif = playerCooldown - System.currentTimeMillis();
                 String timeStringMillisDif = OtherUtils.getTime(millisDif / 1000, msgManager);
@@ -368,11 +368,11 @@ public class KitsManager {
                 }
             }
 
-            if (kit.isOneTime() && !PlayerUtils.isPlayerKitsAdmin(player) && PlayerUtils.lacksOneTimeBypassPermission(player)) {
+            if (kit.isOneTime() && PlayerUtils.lacksOneTimeBypassPermission(player)) {
                 playerDataManager.setKitOneTime(player, kit.getName());
             }
 
-            if (kit.getCooldown() != 0 && !PlayerUtils.isPlayerKitsAdmin(player) && PlayerUtils.lacksCooldownBypassPermission(player)) {
+            if (kit.getCooldown() != 0 && PlayerUtils.lacksCooldownBypassPermission(player)) {
                 long millisMax = System.currentTimeMillis() + (kit.getCooldown() * 1000L);
                 playerDataManager.setKitCooldown(player, kit.getName(), millisMax);
             }
