@@ -274,8 +274,6 @@ public class PlayerDataManager {
             if (mySQLConnection != null) {
                 mySQLConnection.updatePlayerName(current);
             }
-        } else {
-            current.setModified(false);
         }
     }
 
