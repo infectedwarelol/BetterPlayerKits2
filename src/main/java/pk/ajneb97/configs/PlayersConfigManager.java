@@ -135,10 +135,11 @@ public class PlayersConfigManager extends DataFolderConfigManager {
         try {
             for (CommonConfig commonConfig : getConfigs()) {
                 FileConfiguration config = commonConfig.getConfig();
-                if (!config.contains("kits." + kitName)) {
+                String path = kitName == null ? "kits" : "kits." + kitName;
+                if (!config.contains(path)) {
                     continue;
                 }
-                config.set("kits." + kitName, null);
+                config.set(path, null);
                 commonConfig.saveConfig();
             }
         } finally {

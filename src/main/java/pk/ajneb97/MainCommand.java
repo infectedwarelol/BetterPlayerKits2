@@ -187,17 +187,18 @@ public class MainCommand implements CommandExecutor, TabCompleter {
 
         String kitName = args[1];
         String playerName = args[2];
+        boolean allKits = PlayerDataManager.isAllKits(kitName);
 
         PlayerDataManager playerDataManager = plugin.getPlayerDataManager();
         if(playerName.equals("*")){
             playerDataManager.resetKitForAllPlayers(kitName,result -> msgManager.sendMessage(sender,
-                    MessagesManager.getMessage(messagesConfig,"kitResetCorrectAll").replace("%kit%",kitName), true));
+                    MessagesManager.getMessage(messagesConfig,allKits ? "kitResetAllKitsCorrectAll" : "kitResetCorrectAll").replace("%kit%",kitName), true));
         }else{
             PlayerKitsMessageResult result = playerDataManager.resetKitForPlayer(playerName,kitName);
             if(result.isError()){
                 msgManager.sendMessage(sender, result.getMessage(), true);
             }else{
-                msgManager.sendMessage(sender, MessagesManager.getMessage(messagesConfig,"kitResetCorrect")
+                msgManager.sendMessage(sender, MessagesManager.getMessage(messagesConfig,allKits ? "kitResetAllKitsCorrect" : "kitResetCorrect")
                         .replace("%kit%",kitName).replace("%player%",playerName), true);
             }
         }
@@ -535,6 +536,10 @@ public class MainCommand implements CommandExecutor, TabCompleter {
 
         boolean isPreview = args[0].equalsIgnoreCase("preview");
         boolean previewRequirestKitPermission = plugin.getConfigsManager().getMainConfigManager().isKitPreviewRequiresKitPermission();
+
+        if(args[0].equalsIgnoreCase("reset") && PlayerDataManager.ALL_KITS.startsWith(argKit)) {
+            completions.add(PlayerDataManager.ALL_KITS);
+        }
 
         ArrayList<Kit> kits = plugin.getKitsManager().getKits();
         for(Kit kit : kits) {

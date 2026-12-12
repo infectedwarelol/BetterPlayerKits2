@@ -18,6 +18,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerDataManager {
+    public static final String ALL_KITS = "*";
+
 
     private final PlayerKits2 plugin;
     private final Map<UUID, PlayerData> players;
@@ -173,10 +175,10 @@ public class PlayerDataManager {
                     .replace("%player%", playerName));
         }
 
-        playerData.resetKit(kitName);
+        resetKitData(playerData, kitName);
         MySQLConnection mySQLConnection = plugin.getMySQLConnection();
         if (mySQLConnection != null) {
-            mySQLConnection.resetKit(playerData.getUuid().toString(), kitName, false);
+            mySQLConnection.resetKit(playerData.getUuid().toString(), toStoredKitName(kitName), false);
         }
 
         return PlayerKitsMessageResult.success();
@@ -186,20 +188,36 @@ public class PlayerDataManager {
         plugin.getPlatformScheduler().runAsync(() -> {
             if (plugin.getMySQLConnection() == null) {
                 PlayersConfigManager playerConfigsManager = plugin.getConfigsManager().getPlayersConfigManager();
-                playerConfigsManager.resetKitForAllPlayers(kitName);
+                playerConfigsManager.resetKitForAllPlayers(toStoredKitName(kitName));
             }
 
             plugin.getPlatformScheduler().runGlobal(() -> {
                 for (PlayerData playerData : new ArrayList<>(players.values())) {
-                    playerData.resetKit(kitName);
+                    resetKitData(playerData, kitName);
                 }
                 MySQLConnection mySQLConnection = plugin.getMySQLConnection();
                 if (mySQLConnection != null) {
-                    mySQLConnection.resetKit(null, kitName, true);
+                    mySQLConnection.resetKit(null, toStoredKitName(kitName), true);
                 }
                 callback.onDone(PlayerKitsMessageResult.success());
             });
         });
+    }
+
+    public static boolean isAllKits(String kitName) {
+        return ALL_KITS.equals(kitName);
+    }
+
+    private static String toStoredKitName(String kitName) {
+        return isAllKits(kitName) ? null : kitName;
+    }
+
+    private static void resetKitData(PlayerData playerData, String kitName) {
+        if (isAllKits(kitName)) {
+            playerData.resetAllKits();
+        } else {
+            playerData.resetKit(kitName);
+        }
     }
 
     public void manageJoin(Player player) {

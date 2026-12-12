@@ -319,7 +319,18 @@ public class MySQLConnection {
                 if (connection == null) {
                     return;
                 }
-                if (all) {
+                if (all && kitName == null) {
+                    try (PreparedStatement statement = connection.prepareStatement(
+                            "DELETE FROM playerkits_players_kits")) {
+                        statement.executeUpdate();
+                    }
+                } else if (kitName == null) {
+                    try (PreparedStatement statement = connection.prepareStatement(
+                            "DELETE FROM playerkits_players_kits WHERE UUID=?")) {
+                        statement.setString(1, uuid);
+                        statement.executeUpdate();
+                    }
+                } else if (all) {
                     try (PreparedStatement statement = connection.prepareStatement(
                             "DELETE FROM playerkits_players_kits WHERE NAME=?")) {
                         statement.setString(1, kitName);

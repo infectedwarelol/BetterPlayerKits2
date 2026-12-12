@@ -124,6 +124,13 @@ public class PlayerData {
         }
     }
 
+    public void resetAllKits() {
+        if (!kits.isEmpty()) {
+            kits.clear();
+            modified.set(true);
+        }
+    }
+
     public Collection<PlayerKitLayout> getLayouts() {
         return layouts.values();
     }

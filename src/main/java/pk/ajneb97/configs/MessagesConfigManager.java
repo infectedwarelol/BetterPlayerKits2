@@ -97,6 +97,12 @@ public final class MessagesConfigManager {
                 getConfig().set("commandLayoutError", "&cYou need to use: &7/kit layout <kit>");
                 saveConfig();
             }
+            if(!text.contains("kitResetAllKitsCorrect:")){
+                getConfig().set("kitResetAllKitsCorrect", "&aAll kits reset for &7%player%&a!");
+                getConfig().set("kitResetAllKitsCorrectAll", "&aAll kits reset for &7all players&a!");
+                getConfig().set("commandResetError", "&cYou need to use: &7/kit reset <kit|*> <player|*>");
+                saveConfig();
+            }
 
         }catch(IOException error){
             plugin.getLogger().severe("Could not check messages.yml for updates: "+error);
