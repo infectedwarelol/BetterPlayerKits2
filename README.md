@@ -25,6 +25,7 @@ What makes PlayerKits 2 special is its easy way to create kits, just having the 
 - Error actions can set `error_type` to `no_permission`, `one_time`, `cooldown`, `requirements` or `no_space` to run only for that error.
 - `%kit_name%` works in preview and buy menu items and their click actions.
 - `KitPreClaimEvent` lets other plugins cancel a kit claim.
+- Per-group kit cooldowns through permissions: `playerkits.kitcooldown.<kit>.<time>` (for example `/lp group owner permission set playerkits.kitcooldown.goblin.10m`). Time units are `s`, `m`, `h`, `d` and `w`, and a bare number means seconds. This overrides the kit's config cooldown, and if several match, the lowest wins.
 
 (Credits for the PlayerKits2 issues behind these: [VoidCraftSrv](https://github.com/VoidCraftSrv), [alzxmpic](https://github.com/alzxmpic), [SoyFrozed](https://github.com/SoyFrozed), [Tobiczek](https://github.com/Tobiczek), [josegoust](https://github.com/josegoust), [LegendaryElm327](https://github.com/LegendaryElm327), [couleurm](https://github.com/couleurm), [rudde0](https://github.com/rudde0))
 
