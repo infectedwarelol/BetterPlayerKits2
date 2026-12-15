@@ -5,7 +5,11 @@ import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.permissions.PermissionAttachmentInfo;
 import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.model.Kit;
+
+import java.util.Locale;
 
 
 public class PlayerUtils {
@@ -50,6 +54,52 @@ public class PlayerUtils {
 
     public static boolean isPlayerKitsAdmin(CommandSender sender){
         return sender.hasPermission("playerkits.admin");
+    }
+
+    private static final String KIT_COOLDOWN_PERMISSION_PREFIX = "playerkits.kitcooldown.";
+
+    public static long getKitCooldownSeconds(Player player, Kit kit){
+        String prefix = KIT_COOLDOWN_PERMISSION_PREFIX + kit.getName().toLowerCase(Locale.ROOT) + ".";
+        long lowestSeconds = -1;
+        for(PermissionAttachmentInfo info : player.getEffectivePermissions()){
+            if(!info.getValue()){
+                continue;
+            }
+            String permission = info.getPermission().toLowerCase(Locale.ROOT);
+            if(!permission.startsWith(prefix)){
+                continue;
+            }
+            long seconds = parseDurationSeconds(permission.substring(prefix.length()));
+            if(seconds >= 0 && (lowestSeconds < 0 || seconds < lowestSeconds)){
+                lowestSeconds = seconds;
+            }
+        }
+        return lowestSeconds >= 0 ? lowestSeconds : kit.getCooldown();
+    }
+
+    static long parseDurationSeconds(String duration){
+        if(duration.isEmpty()){
+            return -1;
+        }
+        char unit = duration.charAt(duration.length() - 1);
+        long multiplier = switch(unit){
+            case 's' -> 1L;
+            case 'm' -> 60L;
+            case 'h' -> 3600L;
+            case 'd' -> 86400L;
+            case 'w' -> 604800L;
+            default -> Character.isDigit(unit) ? 1L : -1L;
+        };
+        if(multiplier < 0){
+            return -1;
+        }
+        String number = Character.isDigit(unit) ? duration : duration.substring(0, duration.length() - 1);
+        try{
+            long value = Long.parseLong(number);
+            return value < 0 ? -1 : Math.multiplyExact(value, multiplier);
+        }catch(NumberFormatException | ArithmeticException exception){
+            return -1;
+        }
     }
 
     public static boolean lacksCooldownBypassPermission(CommandSender sender){

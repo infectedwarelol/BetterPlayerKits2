@@ -222,7 +222,7 @@ public class KitsManager {
                 return PlayerKitsMessageResult.error(messagesFile.getString("oneTimeError"));
             }
 
-            if (kit.getCooldown() != 0 && PlayerUtils.lacksCooldownBypassPermission(player)) {
+            if (PlayerUtils.getKitCooldownSeconds(player, kit) != 0 && PlayerUtils.lacksCooldownBypassPermission(player)) {
                 long playerCooldown = playerDataManager.getKitCooldown(player, kit.getName());
                 long millisDif = playerCooldown - System.currentTimeMillis();
                 String timeStringMillisDif = OtherUtils.getTime(millisDif / 1000, msgManager);
@@ -372,8 +372,9 @@ public class KitsManager {
                 playerDataManager.setKitOneTime(player, kit.getName());
             }
 
-            if (kit.getCooldown() != 0 && PlayerUtils.lacksCooldownBypassPermission(player)) {
-                long millisMax = System.currentTimeMillis() + (kit.getCooldown() * 1000L);
+            long cooldownSeconds = PlayerUtils.getKitCooldownSeconds(player, kit);
+            if (cooldownSeconds != 0 && PlayerUtils.lacksCooldownBypassPermission(player)) {
+                long millisMax = System.currentTimeMillis() + (cooldownSeconds * 1000L);
                 playerDataManager.setKitCooldown(player, kit.getName(), millisMax);
             }
 

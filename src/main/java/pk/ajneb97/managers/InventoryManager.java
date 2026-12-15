@@ -576,7 +576,7 @@ public final class InventoryManager {
                 newStatus = "one_time_requirements";
             }
 
-            if (kit.getCooldown() != 0 && !admin) {
+            if (PlayerUtils.getKitCooldownSeconds(player, kit) != 0 && !admin) {
                 long playerCooldown = playerDataManager.getKitCooldown(player, kit.getName());
                 String timeStringMillisDif = playerDataManager.getKitCooldownString(playerCooldown);
                 if (!timeStringMillisDif.isEmpty()) {
