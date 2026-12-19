@@ -4,6 +4,8 @@ import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.api.PlayerKitsAPI;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.item.KitItemSkullData;
 
@@ -56,6 +58,10 @@ public class InventoryItem {
 		item.setItemMeta(meta);
 		if(headTexture != null){
 			ItemUtils.setSkullData(item,new KitItemSkullData(null,headTexture,null),null);
+		}
+		ServerVersion serverVersion = PlayerKits2.serverVersion;
+		if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v26_4) && PlayerKitsAPI.getPlugin().getDependencyManager().isPaper()){
+			PaperUtils.setItemTooltipSplitLines(item,false);
 		}
 		inventory.setItem(slot, item);
 	}

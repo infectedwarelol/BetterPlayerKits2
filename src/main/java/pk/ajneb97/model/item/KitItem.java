@@ -37,6 +37,7 @@ public class KitItem{
 
     private boolean hideTooltip;
     private String tooltipStyle;
+    private boolean tooltipSplitLines;
     private String model;
 
     private boolean offhand;
@@ -245,6 +246,14 @@ public class KitItem{
         this.tooltipStyle = tooltipStyle;
     }
 
+    public boolean isTooltipSplitLines() {
+        return tooltipSplitLines;
+    }
+
+    public void setTooltipSplitLines(boolean tooltipSplitLines) {
+        this.tooltipSplitLines = tooltipSplitLines;
+    }
+
     public String getModel() {
         return model;
     }
@@ -329,6 +338,7 @@ public class KitItem{
 
         kitItem.setHideTooltip(hideTooltip);
         kitItem.setTooltipStyle(tooltipStyle);
+        kitItem.setTooltipSplitLines(tooltipSplitLines);
 
         kitItem.setPreviewSlot(previewSlot);
         kitItem.setOffhand(offhand);

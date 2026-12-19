@@ -19,6 +19,7 @@ import pk.ajneb97.model.item.*;
 import pk.ajneb97.utils.ItemUtils;
 import pk.ajneb97.utils.MiniMessageUtils;
 import pk.ajneb97.utils.OtherUtils;
+import pk.ajneb97.utils.PaperUtils;
 import pk.ajneb97.utils.ServerVersion;
 
 import java.util.*;
@@ -149,6 +150,10 @@ public class KitItemManager {
                 if(meta.hasTooltipStyle() && key != null){
                     kitItem.setTooltipStyle(key.getNamespace()+":"+key.getKey());
                 }
+            }
+
+            if(isPaper && serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v26_4)){
+                kitItem.setTooltipSplitLines(PaperUtils.getItemTooltipSplitLines(item));
             }
 
             if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R3)){
@@ -318,6 +323,10 @@ public class KitItemManager {
 
         item.setItemMeta(meta);
 
+        if(plugin.getDependencyManager().isPaper() && serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v26_4)){
+            PaperUtils.setItemTooltipSplitLines(item, kitItem.isTooltipSplitLines());
+        }
+
         int color = kitItem.getColor();
         if(color != 0 && item.getItemMeta() instanceof LeatherArmorMeta meta2) {
             meta2.setColor(Color.fromRGB(color));
@@ -417,6 +426,9 @@ public class KitItemManager {
             }
             if(item.getTooltipStyle() != null){
                 config.set(path+".tooltip_style",item.getTooltipStyle());
+            }
+            if(item.isTooltipSplitLines()){
+                config.set(path+".tooltip_split_lines",true);
             }
             if(item.getModel() != null){
                 config.set(path+".model",item.getModel());
@@ -555,6 +567,7 @@ public class KitItemManager {
 
             boolean hideTooltip = config.getBoolean(path+".hide_tooltip");
             String tooltipStyle = config.contains(path+".tooltip_style") ? config.getString(path+".tooltip_style") : null;
+            boolean tooltipSplitLines = config.getBoolean(path+".tooltip_split_lines");
             String model = config.contains(path+".model") ? config.getString(path+".model") : null;
 
             KitItemSkullData skullData = null;
@@ -676,6 +689,7 @@ public class KitItemManager {
             kitItem.setCustomModelComponentData(customModelComponentData);
             kitItem.setHideTooltip(hideTooltip);
             kitItem.setTooltipStyle(tooltipStyle);
+            kitItem.setTooltipSplitLines(tooltipSplitLines);
             kitItem.setModel(model);
         }
 
