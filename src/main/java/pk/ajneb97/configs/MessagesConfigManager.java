@@ -1,19 +1,33 @@
 package pk.ajneb97.configs;
 
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import pk.ajneb97.PlayerKits2;
 import pk.ajneb97.configs.model.CommonConfig;
 import pk.ajneb97.managers.MessagesManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class MessagesConfigManager {
 
     private final PlayerKits2 plugin;
     private final CommonConfig configFile;
+    private final Map<String, FileConfiguration> languages = new ConcurrentHashMap<>();
+
+    public static final List<String> BUNDLED_LANGUAGES = List.of(
+            "en", "es", "fr", "de", "pt_br", "it", "nl", "pl", "ru", "tr", "zh_cn", "ja", "ko");
+    private static final String LANGUAGE_FOLDER = "lang";
 
     public MessagesConfigManager(PlayerKits2 plugin){
         this.plugin = plugin;
@@ -36,6 +50,74 @@ public final class MessagesConfigManager {
         msgManager.setCooldownPlaceholderReady(config.getString("cooldownPlaceholderReady"));
 
         this.plugin.setMessagesManager(msgManager);
+        loadLanguages();
+    }
+
+    private void loadLanguages(){
+        File folder = new File(plugin.getDataFolder(), LANGUAGE_FOLDER);
+        for(String code : BUNDLED_LANGUAGES){
+            File file = new File(folder, code + ".yml");
+            if(!file.exists()){
+                plugin.saveResource(LANGUAGE_FOLDER + "/" + code + ".yml", false);
+            }
+        }
+        languages.clear();
+        File[] files = folder.listFiles((dir, name) -> name.endsWith(".yml"));
+        if(files == null){
+            return;
+        }
+        FileConfiguration fallback = configFile.getConfig();
+        for(File file : files){
+            YamlConfiguration language = new YamlConfiguration();
+            try{
+                language.load(file);
+            }catch(IOException | InvalidConfigurationException error){
+                plugin.getLogger().severe("Could not load language file "+file.getPath()+": "+error.getMessage());
+                continue;
+            }
+            language.setDefaults(fallback);
+            String code = file.getName().substring(0, file.getName().length() - 4).toLowerCase(Locale.ROOT);
+            languages.put(code, language);
+        }
+    }
+
+    public FileConfiguration getConfig(CommandSender sender){
+        if(!(sender instanceof Player player) || !plugin.getConfigsManager().getMainConfigManager().isPerPlayerLanguage()){
+            return getDefaultLanguageConfig();
+        }
+        String locale = getLocale(player);
+        if(locale == null || locale.isEmpty()){
+            return getDefaultLanguageConfig();
+        }
+        String normalized = locale.toLowerCase(Locale.ROOT).replace('-', '_');
+        FileConfiguration exact = languages.get(normalized);
+        if(exact != null){
+            return exact;
+        }
+        int separator = normalized.indexOf('_');
+        if(separator > 0){
+            FileConfiguration byLanguage = languages.get(normalized.substring(0, separator));
+            if(byLanguage != null){
+                return byLanguage;
+            }
+        }
+        return getDefaultLanguageConfig();
+    }
+
+    @SuppressWarnings("deprecation")
+    private static String getLocale(Player player){
+        return player.getLocale();
+    }
+
+    private FileConfiguration getDefaultLanguageConfig(){
+        String defaultLanguage = plugin.getConfigsManager().getMainConfigManager().getDefaultLanguage();
+        if(defaultLanguage != null){
+            FileConfiguration language = languages.get(defaultLanguage.toLowerCase(Locale.ROOT).replace('-', '_'));
+            if(language != null){
+                return language;
+            }
+        }
+        return configFile.getConfig();
     }
 
     public void saveConfig(){

@@ -30,6 +30,8 @@ public final class MainConfigManager {
     private boolean layoutEditorShiftClick;
     private boolean metrics;
     private int playerDataSaveTime;
+    private boolean perPlayerLanguage;
+    private String defaultLanguage;
 
     public MainConfigManager(PlayerKits2 plugin){
         this.plugin = plugin;
@@ -55,6 +57,8 @@ public final class MainConfigManager {
         layoutEditorShiftClick = config.getBoolean("layout_editor.shift_click");
         metrics = config.getBoolean("bstats_metrics", true);
         playerDataSaveTime = Math.max(30, config.getInt("player_data_save_time"));
+        perPlayerLanguage = config.getBoolean("per_player_language", true);
+        defaultLanguage = config.getString("default_language", "");
     }
 
     public boolean reloadConfig(){
@@ -92,6 +96,11 @@ public final class MainConfigManager {
                 getConfig().set("layout_editor.enabled", true);
                 getConfig().set("layout_editor.shift_click", true);
                 getConfig().set("layout_editor.title", "&8Edit Layout: &9%kit%");
+                configFile.saveConfig();
+            }
+            if(!text.contains("per_player_language:")){
+                getConfig().set("per_player_language", true);
+                getConfig().set("default_language", "");
                 configFile.saveConfig();
             }
             if(!text.contains("bstats_metrics:")){
@@ -151,6 +160,14 @@ public final class MainConfigManager {
 
     public boolean isUseMiniMessage() {
         return useMiniMessage;
+    }
+
+    public boolean isPerPlayerLanguage() {
+        return perPlayerLanguage;
+    }
+
+    public String getDefaultLanguage() {
+        return defaultLanguage;
     }
 
     public boolean isLayoutEditor() {

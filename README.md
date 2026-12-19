@@ -27,9 +27,33 @@ What makes PlayerKits 2 special is its easy way to create kits, just having the 
 - `KitPreClaimEvent` lets other plugins cancel a kit claim.
 - `/kit reset <kit|*> <player|*>` can reset every kit at once.
 - Admins (OP or `playerkits.admin`) now get cooldowns and one-time limits like everyone else. Grant `playerkits.bypass.cooldown` or `playerkits.bypass.onetime` to skip them.
+- Per-player language: each player gets messages in their Minecraft client language. See [Languages](#languages).
 - Per-group kit cooldowns through permissions: `playerkits.kitcooldown.<kit>.<time>` (for example `/lp group owner permission set playerkits.kitcooldown.goblin.10m`). Time units are `s`, `m`, `h`, `d` and `w`, and a bare number means seconds. This overrides the kit's config cooldown, and if several match, the lowest wins.
 
-(Credits for the PlayerKits2 issues behind these: [VoidCraftSrv](https://github.com/VoidCraftSrv), [alzxmpic](https://github.com/alzxmpic), [SoyFrozed](https://github.com/SoyFrozed), [Tobiczek](https://github.com/Tobiczek), [josegoust](https://github.com/josegoust), [LegendaryElm327](https://github.com/LegendaryElm327), [couleurm](https://github.com/couleurm), [rudde0](https://github.com/rudde0))
+(Credits for the PlayerKits2 issues behind these: [VoidCraftSrv](https://github.com/VoidCraftSrv), [alzxmpic](https://github.com/alzxmpic), [SoyFrozed](https://github.com/SoyFrozed), [Tobiczek](https://github.com/Tobiczek), [josegoust](https://github.com/josegoust), [LegendaryElm327](https://github.com/LegendaryElm327), [couleurm](https://github.com/couleurm), [rudde0](https://github.com/rudde0), [FireWolff273](https://github.com/FireWolff273))
+
+## Languages
+Messages follow each player's Minecraft client language. Bundled files are saved to `plugins/BetterPlayerKits2/lang/` on first start:
+
+| Code | Language | Code | Language |
+|------|----------|------|----------|
+| `en` | English | `pl` | Polish |
+| `es` | Spanish | `ru` | Russian |
+| `fr` | French | `tr` | Turkish |
+| `de` | German | `zh_cn` | Chinese (Simplified) |
+| `pt_br` | Portuguese (Brazil) | `ja` | Japanese |
+| `it` | Italian | `ko` | Korean |
+| `nl` | Dutch | | |
+
+- `per_player_language: true` in config.yml turns it on (default). Set `false` to send everyone the same messages.
+- `default_language` picks the file used for the console and for clients with no matching file, for example `"es"`. Empty means `messages.yml`.
+- A client locale like `es_mx` uses `es_mx.yml` if it exists, otherwise `es.yml`.
+- Add a language by dropping a new `<locale>.yml` in `lang/` and running `/kit reload`. Missing keys fall back to `messages.yml`.
+
+## Credits
+- [Ajneb97](https://github.com/Ajneb97), original author of [PlayerKits2](https://github.com/Ajneb97/PlayerKits2).
+- [FireWolff273](https://github.com/FireWolff273), per-player language idea from [PlayerKits2 issue #71](https://github.com/Ajneb97/PlayerKits2/issues/71).
+- Translations: es, fr, de, pt_br, it, nl, pl, ru, tr, zh_cn, ja and ko by [infectedwarelol](https://github.com/infectedwarelol). Corrections welcome through pull requests.
 
 ## Download Links
 - [GitHub Releases](https://github.com/infectedwarelol/BetterPlayerKits2/releases)

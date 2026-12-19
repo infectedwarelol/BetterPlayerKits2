@@ -74,6 +74,14 @@ update_notify: true
 # Only works on Paper 1.19.4+.
 use_minimessage: false
 bstats_metrics: true
+
+# Sends each player messages in their Minecraft client language, using the
+# files in plugins/BetterPlayerKits2/lang. Keys missing from a language file
+# fall back to messages.yml.
+per_player_language: true
+# Language used for the console and for players whose language has no file.
+# Leave empty to use messages.yml. Example: "es" or "pt_br".
+default_language: ""
 layout_editor:
   enabled: true
   shift_click: true

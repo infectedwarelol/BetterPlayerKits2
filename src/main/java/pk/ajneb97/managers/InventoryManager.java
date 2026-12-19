@@ -109,7 +109,7 @@ public final class InventoryManager {
         KitInventory kitInventory = getInventory(inventoryPlayer.getInventoryName());
         if (kitInventory == null) {
             plugin.getMessagesManager().sendMessage(player,
-                    plugin.getConfigsManager().getMessagesConfigManager().getConfig().getString("inventoryNotExists"), true);
+                    plugin.getConfigsManager().getMessagesConfigManager().getConfig(player).getString("inventoryNotExists"), true);
             return;
         }
 
@@ -335,7 +335,7 @@ public final class InventoryManager {
     public void clickOnKitItem(InventoryPlayer inventoryPlayer, String kitName, ClickType clickType) {
         MainConfigManager mainConfigManager = plugin.getConfigsManager().getMainConfigManager();
         Player player = inventoryPlayer.getPlayer();
-        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
         MessagesManager msgManager = plugin.getMessagesManager();
 
         Kit kit = plugin.getKitsManager().getKitByName(kitName);
@@ -385,7 +385,7 @@ public final class InventoryManager {
             }
 
             MainConfigManager mainConfigManager = plugin.getConfigsManager().getMainConfigManager();
-            FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+            FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
             MessagesManager msgManager = plugin.getMessagesManager();
 
             PlayerKitsMessageResult result = plugin.getKitsManager().giveKit(player, kitName, new GiveKitInstructions());

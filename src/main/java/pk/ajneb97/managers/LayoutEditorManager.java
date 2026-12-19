@@ -68,7 +68,7 @@ public class LayoutEditorManager {
         String kitName = inventoryPlayer.getKitName();
         if (kitName == null) {
             MessagesManager msgManager = plugin.getMessagesManager();
-            FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+            FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig(inventoryPlayer.getPlayer());
             msgManager.sendMessage(inventoryPlayer.getPlayer(), messagesConfig.getString("layoutNoKitSelected"), true);
             return;
         }
@@ -77,7 +77,7 @@ public class LayoutEditorManager {
 
     public void open(InventoryPlayer inventoryPlayer, String kitName) {
         Player player = inventoryPlayer.getPlayer();
-        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
         MessagesManager msgManager = plugin.getMessagesManager();
 
         if (!plugin.getConfigsManager().getMainConfigManager().isLayoutEditor()) {
@@ -276,7 +276,7 @@ public class LayoutEditorManager {
             return;
         }
 
-        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
         MessagesManager msgManager = plugin.getMessagesManager();
         List<KitItem> items = kit.getItems();
 

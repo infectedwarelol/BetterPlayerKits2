@@ -30,7 +30,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
 
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
         MessagesManager msgManager = plugin.getMessagesManager();
-        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesConfig = plugin.getConfigsManager().getMessagesConfigManager().getConfig(sender);
 
         if (!(sender instanceof Player player)) {
             if (args.length >= 1) {

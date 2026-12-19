@@ -73,7 +73,7 @@ public class KitsManager {
     }
 
     public void createKit(String kitName, Player player, boolean saveOriginalItems, boolean includeEffects) {
-        FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
         MainConfigManager mainConfigManager = plugin.getConfigsManager().getMainConfigManager();
         MessagesManager msgManager = plugin.getMessagesManager();
 
@@ -152,7 +152,7 @@ public class KitsManager {
     }
 
     public void deleteKit(String kitName, CommandSender sender) {
-        FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig(sender);
         MessagesManager msgManager = plugin.getMessagesManager();
         if (getKitByName(kitName) == null) {
             msgManager.sendMessage(sender, MessagesManager.getMessage(messagesFile,"kitDoesNotExists")
@@ -171,7 +171,7 @@ public class KitsManager {
     public PlayerKitsMessageResult giveKit(Player player, String kitName, GiveKitInstructions giveKitInstructions) {
         UUID uuid = player.getUniqueId();
         if (!claiming.add(uuid)) {
-            FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+            FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
             return PlayerKitsMessageResult.error(messagesFile.getString("kitClaimInProgress"));
         }
         try {
@@ -183,7 +183,7 @@ public class KitsManager {
 
     private PlayerKitsMessageResult giveKitInternal(Player player, String kitName, GiveKitInstructions giveKitInstructions) {
         Kit kit = getKitByName(kitName);
-        FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig();
+        FileConfiguration messagesFile = plugin.getConfigsManager().getMessagesConfigManager().getConfig(player);
         FileConfiguration configFile = plugin.getConfigsManager().getMainConfigManager().getConfig();
         PlayerDataManager playerDataManager = plugin.getPlayerDataManager();
         MessagesManager msgManager = plugin.getMessagesManager();
