@@ -25,6 +25,7 @@ public final class MainConfigManager {
     private String newKitDefaultInventory;
     private boolean isMySQL;
     private boolean updateNotify;
+    private boolean autoUpdate;
     private boolean useMiniMessage;
     private boolean layoutEditor;
     private boolean layoutEditorShiftClick;
@@ -50,6 +51,7 @@ public final class MainConfigManager {
         newKitDefaultInventory = config.getString("new_kit_default_inventory");
         isMySQL = config.getBoolean("mysql_database.enabled");
         updateNotify = config.getBoolean("update_notify");
+        autoUpdate = config.getBoolean("auto_update", false);
         claimKitShortCommand = config.getBoolean("claim_kit_short_command");
         useMiniMessage = config.getBoolean("use_minimessage");
         newKitDefaultSaveModeOriginal = config.getBoolean("new_kit_default_save_mode_original");
@@ -144,6 +146,10 @@ public final class MainConfigManager {
 
     public boolean isMySQL() {
         return isMySQL;
+    }
+
+    public boolean isAutoUpdate() {
+        return autoUpdate;
     }
 
     public boolean isUpdateNotify() {

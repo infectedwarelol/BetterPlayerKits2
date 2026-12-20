@@ -1,5 +1,6 @@
 package pk.ajneb97.listeners;
 
+import pk.ajneb97.utils.PlayerUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -37,15 +38,12 @@ public class PlayerListener implements Listener {
         Player player = event.getPlayer();
         plugin.getPlayerDataManager().manageJoin(player);
 
-        if (!player.isOp() || !plugin.getConfigsManager().getMainConfigManager().isUpdateNotify()) {
+        if (!PlayerUtils.isPlayerKitsAdmin(player) || !plugin.getConfigsManager().getMainConfigManager().isUpdateNotify()) {
             return;
         }
         String latestVersion = plugin.getUpdateCheckerManager().getLatestVersion();
         if (latestVersion != null) {
-            player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix
-                    + "&cThere is a new version available. &e(&7" + latestVersion + "&e)"));
-            player.sendMessage(MessagesManager.getLegacyColoredMessage(
-                    "&cYou can download it at: &a" + UpdateCheckerManager.RELEASES_URL));
+            plugin.sendUpdateAvailable(player, latestVersion);
         }
     }
 

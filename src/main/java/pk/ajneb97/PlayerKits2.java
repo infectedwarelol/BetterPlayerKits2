@@ -1,6 +1,11 @@
 package pk.ajneb97;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -119,6 +124,12 @@ public final class PlayerKits2 extends JavaPlugin {
             UpdateCheckerResult result = updateCheckerManager.check();
             if (result.getLatestVersion() != null && !result.getLatestVersion().equals(previousLatestVersion)) {
                 platformScheduler.runGlobal(() -> updateMessage(result));
+            }
+            if (result.getLatestVersion() != null && configsManager.getMainConfigManager().isAutoUpdate()) {
+                UpdateCheckerManager.DownloadStatus status = updateCheckerManager.download(getUpdateTarget());
+                if (status == UpdateCheckerManager.DownloadStatus.SUCCESS) {
+                    platformScheduler.runGlobal(this::announceDownloadedUpdate);
+                }
             }
         }, 1L, UPDATE_CHECK_PERIOD_TICKS);
     }
@@ -305,12 +316,63 @@ public final class PlayerKits2 extends JavaPlugin {
     }
 
     public void updateMessage(UpdateCheckerResult result) {
-        if (!result.isError()) {
-            String latestVersion = result.getLatestVersion();
-            if (latestVersion != null) {
-                Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage("&cThere is a new version of BetterPlayerKits2 available. &e(&7" + latestVersion + "&e)"));
-                Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage("&cYou can download it at: &f" + UpdateCheckerManager.RELEASES_URL));
+        if (!result.isError() && result.getLatestVersion() != null) {
+            sendUpdateAvailable(Bukkit.getConsoleSender(), result.getLatestVersion());
+        }
+    }
+
+    public void sendUpdateAvailable(CommandSender sender, String latestVersion) {
+        String downloadedVersion = updateCheckerManager.getDownloadedVersion();
+        if (latestVersion.equals(downloadedVersion)) {
+            sendRestartReminder(sender, downloadedVersion);
+            return;
+        }
+        LegacyComponentSerializer serializer = LegacyComponentSerializer.legacyAmpersand();
+        Component updateButton = serializer.deserialize("&7(&aupdate directly&7)")
+                .clickEvent(ClickEvent.runCommand("/kit update"))
+                .hoverEvent(HoverEvent.showText(serializer.deserialize("&aDownload " + latestVersion + " now. Applied on next restart.")));
+        sender.sendMessage(serializer.deserialize(prefix + "&cThere is a new version of BetterPlayerKits2 available. &e(&7" + latestVersion + "&e) ")
+                .append(updateButton));
+        sender.sendMessage(MessagesManager.getLegacyColoredMessage("&cYou can download it at: &f" + UpdateCheckerManager.RELEASES_URL));
+    }
+
+    public void sendRestartReminder(CommandSender sender, String downloadedVersion) {
+        sender.sendMessage(MessagesManager.getLegacyColoredMessage(prefix + "&aBetterPlayerKits2 &e" + downloadedVersion
+                + " &ais downloaded. &7Restart the server to apply it (current: " + version + ")."));
+    }
+
+    public void downloadUpdate(CommandSender sender) {
+        platformScheduler.runAsync(() -> {
+            if (updateCheckerManager.getLatestVersion() == null) {
+                updateCheckerManager.check();
+            }
+            UpdateCheckerManager.DownloadStatus status = updateCheckerManager.download(getUpdateTarget());
+            platformScheduler.runGlobal(() -> {
+                switch (status) {
+                    case SUCCESS -> announceDownloadedUpdate();
+                    case ALREADY_DOWNLOADED -> sendRestartReminder(sender, updateCheckerManager.getDownloadedVersion());
+                    case NO_UPDATE -> sender.sendMessage(MessagesManager.getLegacyColoredMessage(prefix + "&aYou are already on the latest version."));
+                    case IN_PROGRESS -> sender.sendMessage(MessagesManager.getLegacyColoredMessage(prefix + "&eAn update download is already in progress."));
+                    case FAILED -> sender.sendMessage(MessagesManager.getLegacyColoredMessage(prefix + "&cUpdate download failed. Download it manually at: &f" + UpdateCheckerManager.RELEASES_URL));
+                }
+            });
+        });
+    }
+
+    private void announceDownloadedUpdate() {
+        String downloadedVersion = updateCheckerManager.getDownloadedVersion();
+        if (downloadedVersion == null) {
+            return;
+        }
+        sendRestartReminder(Bukkit.getConsoleSender(), downloadedVersion);
+        for (org.bukkit.entity.Player player : Bukkit.getOnlinePlayers()) {
+            if (pk.ajneb97.utils.PlayerUtils.isPlayerKitsAdmin(player)) {
+                sendRestartReminder(player, downloadedVersion);
             }
         }
+    }
+
+    private java.nio.file.Path getUpdateTarget() {
+        return Bukkit.getUpdateFolderFile().toPath().resolve(getFile().getName());
     }
 }

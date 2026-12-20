@@ -48,6 +48,8 @@ public class MainCommand implements CommandExecutor, TabCompleter {
                     open(sender,args,messagesConfig,msgManager);
                 }else if(args[0].equalsIgnoreCase("preview")){
                     preview(sender,args,messagesConfig,msgManager);
+                }else if(args[0].equalsIgnoreCase("update")){
+                    update(sender,messagesConfig,msgManager);
                 }else{
                     help(sender,msgManager,messagesConfig);
                 }
@@ -83,6 +85,8 @@ public class MainCommand implements CommandExecutor, TabCompleter {
                 migrate(sender,messagesConfig,msgManager);
             }else if(args[0].equalsIgnoreCase("open")){
                 open(sender,args,messagesConfig,msgManager);
+            }else if(args[0].equalsIgnoreCase("update")){
+                update(sender,messagesConfig,msgManager);
             }
             else{
 
@@ -124,8 +128,18 @@ public class MainCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit reload &8Reloads the config."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit layout <kit> &8Edits your personal layout for a kit."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit verify &8Checks the plugin for errors."));
+        sender.sendMessage(MessagesManager.getLegacyColoredMessage("&6/kit update &8Downloads the latest version, applied on next restart."));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage(" "));
         sender.sendMessage(MessagesManager.getLegacyColoredMessage("&7[ [ &8[&bBetterPlayerKits&a²&8] &7] ]"));
+    }
+
+    public void update(CommandSender sender,FileConfiguration messagesConfig,MessagesManager msgManager){
+        if(!PlayerUtils.isPlayerKitsAdmin(sender)){
+            msgManager.sendMessage(sender,messagesConfig.getString("noPermissions"),true);
+            return;
+        }
+        sender.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&eDownloading update..."));
+        plugin.downloadUpdate(sender);
     }
 
     public void migrate(CommandSender sender,FileConfiguration messagesConfig,MessagesManager msgManager){
@@ -454,7 +468,7 @@ public class MainCommand implements CommandExecutor, TabCompleter {
             if(PlayerUtils.isPlayerKitsAdmin(sender)){
                 commands.add("give");commands.add("delete");commands.add("create");
                 commands.add("reload");commands.add("reset");commands.add("edit");
-                commands.add("verify");commands.add("migrate");commands.add("open");
+                commands.add("verify");commands.add("migrate");commands.add("open");commands.add("update");
             }
             for(String c : commands) {
                 if(args[0].isEmpty() || c.toLowerCase().startsWith(args[0].toLowerCase())) {

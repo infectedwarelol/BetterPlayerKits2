@@ -70,6 +70,11 @@ player_data_save_time: 300
 # Enabled or disable the plugin update message when joining the server.
 update_notify: true
 
+# Automatically download new versions into the server update folder.
+# The new jar replaces the current one on next restart. Admins and console
+# get a reminder each time an update is downloaded.
+auto_update: false
+
 # Defines if every message/text in the plugin should use the MiniMessage format.
 # Only works on Paper 1.19.4+.
 use_minimessage: false
